@@ -1,0 +1,32 @@
+# Base configuration for Forged Document Detection
+# Adjust these values based on your hardware. For Intel Mac CPU, use the "fast" settings.
+
+# Data
+data_dir: "data/CASIA2"
+authentic_dir: "Au"
+tampered_dir: "Tp"
+splits_dir: "data/splits"
+img_size: 224              # Use 128 for faster training on CPU
+batch_size: 32             # Use 16 if out-of-memory on CPU
+num_workers: 2             # Set to 0 on Mac if you hit multiprocessing issues
+val_split: 0.15
+test_split: 0.15
+seed: 42
+
+# Training
+epochs: 10                 # Use 5 for quick runs; 10 is the default
+learning_rate: 0.001
+weight_decay: 0.0001
+dropout: 0.3
+early_stopping_patience: 4
+
+# Model
+model_name: "resnet18"
+pretrained: true
+num_classes: 2
+
+# Output
+results_dir: "results"
+models_dir: "results/models"
+figures_dir: "results/figures"
+logs_dir: "results/logs"
